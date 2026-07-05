@@ -123,11 +123,21 @@ export const updateTask = async (id, data, user) => {
     throw new Error("Due date cannot be earlier than start date.");
   }
 
+  const updateData = {
+    title: data.title,
+    description: data.description,
+    priority: data.priority,
+    status: data.status,
+    startDate: new Date(data.startDate),
+    dueDate: new Date(data.dueDate),
+    assignedToId: Number(data.assignedToId),
+  };
+
   const updatedTask = await prisma.task.update({
     where: {
       id: Number(id),
     },
-    data,
+    data: updateData,
     include: {
       assignedTo: true,
       createdBy: true,
