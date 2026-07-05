@@ -103,7 +103,7 @@ architecture-diagram.png
 ## Clone Repository
 
 ```bash
-git clone https://github.com/<your-username>/employee-task-management.git
+git clone https://github.com/mak0551/employee-task-management.git
 ```
 
 ---
